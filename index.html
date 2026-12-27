@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO & Open Graph Meta Tags -->
+  <title>Koradiya Yash — Developer, Data Specialist &amp; Creative Designer</title>
+  <meta name="description" content="Official portfolio of Koradiya Yash — BCA Final Year Student, Java &amp; Web Developer, Advanced Excel Data Specialist &amp; Creative Designer from Junagadh, Gujarat." />
+  <meta name="keywords" content="Koradiya Yash, Yash Koradiya, BCA Student, BKNMU Junagadh, Java Developer, Excel Specialist, Creative Designer, mr_patel_899_" />
+  <meta name="author" content="Koradiya Yash" />
+  <meta property="og:title" content="Koradiya Yash — Developer, Data Specialist &amp; Creative Designer" />
+  <meta property="og:description" content="BCA Final Year Student, Developer, Data Specialist &amp; Creative Designer from Junagadh, Gujarat." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Space Grotesk, Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'Space Grotesk', 'sans-serif'],
+            monoHeading: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07070b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       DYNAMIC ACCENT THEME VARIABLES
+       Supports instant switching: Cyber Violet (default), Royal Gold, Neon Emerald
+       ========================================================================== */
+    :root {
+      --bg-base: #07070b;
+      --accent-1: #8b5cf6;       /* Violet 500 */
+      --accent-2: #06b6d4;       /* Cyan 500 */
+      --accent-3: #c084fc;       /* Purple 400 */
+      --accent-rgb: 139, 92, 246;
+      --accent2-rgb: 6, 182, 212;
+      --glass-bg: rgba(255, 255, 255, 0.035);
+      --glass-border: rgba(255, 255, 255, 0.09);
+    }
+
+    [data-theme="gold"] {
+      --accent-1: #f59e0b;       /* Amber 500 */
+      --accent-2: #fde047;       /* Yellow 300 */
+      --accent-3: #fbbf24;       /* Amber 400 */
+      --accent-rgb: 245, 158, 11;
+      --accent2-rgb: 253, 224, 71;
+    }
+
+    [data-theme="emerald"] {
+      --accent-1: #10b981;       /* Emerald 500 */
+      --accent-2: #2dd4bf;       /* Teal 400 */
+      --accent-3: #34d399;       /* Emerald 400 */
+      --accent-rgb: 16, 185, 129;
+      --accent2-rgb: 45, 212, 191;
+    }
+
+    /* Base Styling */
+    html, body {
+      background-color: var(--bg-base);
+      color: #f4f4f8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07070b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(var(--accent-rgb), 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(var(--accent-rgb), 0.65);
+    }
+
+    /* Ambient Animated Aurora Mesh Background */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      transition: background 0.8s ease;
+      will-change: transform;
+    }
+
+    .blob-1 {
+      width: 520px;
+      height: 520px;
+      top: -140px;
+      left: -100px;
+      background: radial-gradient(circle, var(--accent-1), transparent 70%);
+      animation: floatBlob1 16s ease-in-out infinite alternate;
+    }
+
+    .blob-2 {
+      width: 480px;
+      height: 480px;
+      top: 30%;
+      right: -140px;
+      background: radial-gradient(circle, var(--accent-2), transparent 70%);
+      animation: floatBlob2 20s ease-in-out infinite alternate;
+    }
+
+    .blob-3 {
+      width: 460px;
+      height: 460px;
+      bottom: -140px;
+      left: 25%;
+      background: radial-gradient(circle, var(--accent-3), transparent 70%);
+      animation: floatBlob3 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatBlob1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(70px, 60px) scale(1.15); }
+    }
+    @keyframes floatBlob2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-80px, -50px) scale(1.12); }
+    }
+    @keyframes floatBlob3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, -70px) scale(1.18); }
+    }
+
+    /* Subtle Noise/Grid Overlay */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 50%, transparent 100%);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 40px -15px rgba(0, 0, 0, 0.65);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(var(--accent-rgb), 0.42);
+      box-shadow: 0 18px 45px -15px rgba(var(--accent-rgb), 0.22);
+    }
+
+    .glass-nav {
+      background: rgba(7, 7, 11, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Accent Utilities */
+    .text-accent {
+      color: var(--accent-3);
+      transition: color 0.4s ease;
+    }
+
+    .accent-gradient-text {
+      background: linear-gradient(135deg, #ffffff 10%, var(--accent-3) 55%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #07070b;
+      font-weight: 700;
+      box-shadow: 0 8px 28px -6px rgba(var(--accent-rgb), 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px -4px rgba(var(--accent-rgb), 0.75);
+      filter: brightness(1.08);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+    .btn-glass:hover {
+      background: rgba(var(--accent-rgb), 0.14);
+      border-color: rgba(var(--accent-rgb), 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Active Filter Pill */
+    .filter-pill {
+      transition: all 0.25s ease;
+    }
+    .filter-pill.active {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #07070b;
+      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 6px 20px -4px rgba(var(--accent-rgb), 0.5);
+    }
+
+    /* Profile Squircle Glow Ring */
+    .avatar-ring {
+      background: conic-gradient(from 0deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+      animation: spinSlow 10s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Typing Cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background-color: var(--accent-2);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.85s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Progress Bar Fill */
+    .skill-bar-fill {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      width: 0%;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      background: rgba(14, 14, 22, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      transform: translateY(20px);
+      opacity: 0;
+      animation: toastIn 0.35s forwards;
+    }
+    @keyframes toastIn {
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-white/20 selection:text-white">
+
+  <!-- Ambient Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+    <div class="absolute inset-0 bg-grid-pattern"></div>
+  </div>
+
+  <!-- ========================================================================
+       STICKY GLASS NAVIGATION BAR
+       ======================================================================== -->
+  <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display font-extrabold text-sm text-obsidian shadow-lg transition-transform group-hover:scale-105"
+               style="background: linear-gradient(135deg, var(--accent-1), var(--accent-2));">
+            KY
+          </div>
+          <span class="font-display font-bold text-lg tracking-tight text-white">
+            Yash<span class="text-accent">.</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 bg-white/[0.03] border border-white/[0.07] rounded-full px-2 py-1.5" aria-label="Main Navigation">
+          <a href="#home" class="px-4 py-1.5 text-sm font-medium text-zinc-300 hover:text-white rounded-full hover:bg-white/[0.06] transition">Home</a>
+          <a href="#about" class="px-4 py-1.5 text-sm font-medium text-zinc-300 hover:text-white rounded-full hover:bg-white/[0.06] transition">About</a>
+          <a href="#skills" class="px-4 py-1.5 text-sm font-medium text-zinc-300 hover:text-white rounded-full hover:bg-white/[0.06] transition">Skills</a>
+          <a href="#projects" class="px-4 py-1.5 text-sm font-medium text-zinc-300 hover:text-white rounded-full hover:bg-white/[0.06] transition">Projects</a>
+          <a href="#gallery" class="px-4 py-1.5 text-sm font-medium text-zinc-300 hover:text-white rounded-full hover:bg-white/[0.06] transition">Gallery</a>
+          <a href="#contact" class="px-4 py-1.5 text-sm font-medium text-zinc-300 hover:text-white rounded-full hover:bg-white/[0.06] transition">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm btn-primary">
+            <span>Hire Me</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu"
+                  class="md:hidden p-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-zinc-200 hover:text-white">
+            <i data-lucide="menu" class="w-5 h-5" id="menu-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0a0a10]/95 backdrop-blur-xl">
+      <div class="px-4 py-4 space-y-2">
+        <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/[0.06] font-medium">Home</a>
+        <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/[0.06] font-medium">About</a>
+        <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/[0.06] font-medium">Skills</a>
+        <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/[0.06] font-medium">Projects</a>
+        <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/[0.06] font-medium">Gallery</a>
+        <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-zinc-200 hover:bg-white/[0.06] font-medium">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       FLOATING ACCENT THEME SWITCHER
+       ======================================================================== -->
+  <div class="fixed bottom-5 left-4 sm:left-6 z-40">
+    <div class="glass-card rounded-full p-1.5 flex items-center gap-1.5 shadow-2xl" title="Switch Accent Theme">
+      <span class="hidden sm:inline text-[11px] font-semibold uppercase tracking-wider text-zinc-400 pl-2.5 pr-1">Theme</span>
+      <button onclick="setTheme('violet')" data-theme-btn="violet" aria-label="Cyber Violet Theme"
+              class="theme-dot w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-110 ring-2 ring-white/80"
+              style="background: linear-gradient(135deg, #8b5cf6, #06b6d4);"></button>
+      <button onclick="setTheme('gold')" data-theme-btn="gold" aria-label="Royal Gold Theme"
+              class="theme-dot w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-110 opacity-75 hover:opacity-100"
+              style="background: linear-gradient(135deg, #f59e0b, #fde047);"></button>
+      <button onclick="setTheme('emerald')" data-theme-btn="emerald" aria-label="Neon Emerald Theme"
+              class="theme-dot w-7 h-7 rounded-full flex items-center justify-center transition-transform hover:scale-110 opacity-75 hover:opacity-100"
+              style="background: linear-gradient(135deg, #10b981, #2dd4bf);"></button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main class="relative z-10">
+
+    <!-- ======================================================================
+         1. HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Intro, Typing & CTAs -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--accent-2);"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5" style="background-color: var(--accent-2);"></span>
+              </span>
+              <span class="text-xs sm:text-sm font-medium text-zinc-200 tracking-wide">Open for Opportunities &amp; Projects</span>
+            </div>
+
+            <!-- Main Headline -->
+            <div class="space-y-3">
+              <p class="text-sm sm:text-base font-monoHeading uppercase tracking-[0.2em] text-zinc-400">Hello, I'm</p>
+              <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05] accent-gradient-text">
+                Koradiya Yash
+              </h1>
+              <!-- Animated Typing Subtitle -->
+              <div class="h-9 sm:h-10 flex items-center justify-center lg:justify-start">
+                <span id="typing-text" class="font-monoHeading text-lg sm:text-2xl font-semibold text-white"></span>
+                <span class="typing-cursor"></span>
+              </div>
+            </div>
+
+            <!-- Bio -->
+            <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Based in <span class="text-zinc-100 font-medium">Junagadh, Gujarat</span> — blending technical development, smart data workflows, and clean visual design to build practical digital experiences.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#projects" class="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm sm:text-base">
+                <span>Explore My Work</span>
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </a>
+              <a href="#contact" class="btn-glass inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-semibold">
+                <span>Let's Connect</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </a>
+            </div>
+
+            <!-- Quick Stats Strip -->
+            <div class="pt-6 grid grid-cols-3 gap-3 sm:gap-4 max-w-xl mx-auto lg:mx-0">
+              <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center lg:text-left">
+                <p class="font-display font-bold text-base sm:text-lg text-white">BCA 6th Sem</p>
+                <p class="text-xs text-zinc-400 mt-0.5">BKNMU University</p>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center lg:text-left">
+                <p class="font-display font-bold text-base sm:text-lg text-white">Tech &amp; Creative</p>
+                <p class="text-xs text-zinc-400 mt-0.5">Dev • Data • Design</p>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center lg:text-left">
+                <p class="font-display font-bold text-base sm:text-lg text-white">Junagadh, GJ</p>
+                <p class="text-xs text-zinc-400 mt-0.5">India • On-site/Remote</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Locked Profile Photo Card (photos/myphoto.*) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-7 w-full max-w-sm relative overflow-hidden group">
+              <!-- Subtle Top Glow -->
+              <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full blur-3xl opacity-30 pointer-events-none"
+                   style="background: var(--accent-1);"></div>
+
+              <!-- Avatar Squircle Frame -->
+              <div class="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-[2rem] p-[3px] overflow-hidden shadow-2xl">
+                <div class="avatar-ring absolute inset-[-50%] opacity-85"></div>
+                <div class="relative w-full h-full rounded-[1.85rem] bg-[#0c0c14] overflow-hidden flex items-center justify-center">
+                  <!-- Default Monogram Fallback -->
+                  <div id="avatar-fallback" class="w-full h-full flex flex-col items-center justify-center relative">
+                    <div class="absolute inset-0 opacity-20"
+                         style="background: radial-gradient(circle at 30% 30%, var(--accent-1), transparent 65%), radial-gradient(circle at 75% 75%, var(--accent-2), transparent 65%);"></div>
+                    <span class="font-display font-extrabold text-6xl sm:text-7xl accent-gradient-text tracking-tighter relative z-10">KY</span>
+                    <span class="text-xs font-monoHeading uppercase tracking-[0.25em] text-zinc-400 mt-2 relative z-10">Koradiya Yash</span>
+                  </div>
+                  <!-- Permanent Local Profile Photo -->
+                  <img id="avatar-image" src="" alt="Koradiya Yash" draggable="false" oncontextmenu="return false"
+                       class="hidden w-full h-full object-cover opacity-0 transition-opacity duration-500" />
+                </div>
+              </div>
+
+              <!-- Profile Card Footer (Read-Only) -->
+              <div class="mt-6 text-center space-y-2">
+                <div>
+                  <h2 class="font-display font-bold text-xl text-white">Koradiya Yash</h2>
+                  <p class="text-xs sm:text-sm text-zinc-400">BCA Final Year • Developer &amp; Designer</p>
+                </div>
+                <div class="flex items-center justify-center gap-2 pt-2 flex-wrap">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/[0.05] text-zinc-300 border border-white/10">Java &amp; Web</span>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/[0.05] text-zinc-300 border border-white/10">Excel Data</span>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/[0.05] text-zinc-300 border border-white/10">Canva UI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ABOUT & APPLE-STYLE BENTO GRID SECTION
+         ====================================================================== -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10 sm:mb-14">
+          <span class="text-xs font-monoHeading uppercase tracking-[0.2em] text-accent font-semibold">About Me</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+            Crafted at the intersection of <span class="accent-gradient-text">Code, Data &amp; Design</span>.
+          </h2>
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          <!-- Card 1: Education (Large) -->
+          <div class="reveal glass-card rounded-3xl p-6 sm:p-8 md:col-span-7 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full blur-3xl opacity-20 pointer-events-none"
+                 style="background: var(--accent-2);"></div>
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-5">
+                <i data-lucide="graduation-cap" class="w-6 h-6 text-accent"></i>
+              </div>
+              <span class="text-xs font-monoHeading uppercase tracking-widest text-zinc-400">Education</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1.5">
+                Bachelor of Computer Applications (BCA)
+              </h3>
+              <p class="text-zinc-300 font-medium mt-2">
+                Bhakta Kavi Narsinh Mehta University (BKNMU), Junagadh
+              </p>
+              <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
+                Currently in my <span class="text-white font-semibold">6th Semester (Final Year)</span>, building strong foundations in software development, Java &amp; J2EE web architecture, database connectivity, and modern IT workflows.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-white/[0.07] flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.05] text-zinc-300 border border-white/10">Final Year Student</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.05] text-zinc-300 border border-white/10">Software &amp; Web Dev</span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.05] text-zinc-300 border border-white/10">BKNMU Junagadh</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Location & Availability -->
+          <div class="reveal glass-card rounded-3xl p-6 sm:p-8 md:col-span-5 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-5">
+                <i data-lucide="map-pin" class="w-6 h-6 text-accent"></i>
+              </div>
+              <span class="text-xs font-monoHeading uppercase tracking-widest text-zinc-400">Location &amp; Availability</span>
+              <h3 class="font-display font-bold text-2xl text-white mt-1.5">Junagadh, Gujarat, India</h3>
+              <p class="text-sm sm:text-base text-zinc-400 mt-3 leading-relaxed">
+                Ready to contribute immediately to dynamic teams and businesses. Available for <span class="text-white font-medium">Office, IT, Data Management, and Freelance Design</span> roles.
+              </p>
+            </div>
+            <div class="mt-6 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07] flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-xs sm:text-sm font-medium text-zinc-200">Available for Immediate Joining</span>
+              </div>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+          </div>
+
+          <!-- Card 3: Core Strengths (Full Width Bento) -->
+          <div class="reveal glass-card rounded-3xl p-6 sm:p-8 md:col-span-12">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <span class="text-xs font-monoHeading uppercase tracking-widest text-zinc-400">Core Strengths</span>
+                <h3 class="font-display font-bold text-2xl text-white mt-1">What I Bring to the Table</h3>
+              </div>
+              <span class="text-xs text-zinc-400 font-monoHeading">MULTI-DISCIPLINARY APPROACH</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/15 transition">
+                <i data-lucide="cpu" class="w-5 h-5 text-accent mb-3"></i>
+                <h4 class="font-semibold text-white text-sm">Hands-On Problem Solving</h4>
+                <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Logical debugging and practical implementation for real-world IT tasks.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/15 transition">
+                <i data-lucide="layers" class="w-5 h-5 text-accent mb-3"></i>
+                <h4 class="font-semibold text-white text-sm">Full-Stack Fundamentals</h4>
+                <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">From responsive HTML/CSS/JS interfaces to Java, JSP, Servlet &amp; JDBC backends.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/15 transition">
+                <i data-lucide="table-2" class="w-5 h-5 text-accent mb-3"></i>
+                <h4 class="font-semibold text-white text-sm">Smart Data Management</h4>
+                <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Fast, accurate Excel trackers, XLOOKUP formulas, Pivot Tables &amp; office admin.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/15 transition">
+                <i data-lucide="palette" class="w-5 h-5 text-accent mb-3"></i>
+                <h4 class="font-semibold text-white text-sm">Creative Digital Branding</h4>
+                <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Eye-catching Canva designs, promotional banners, and engaging Instagram presence.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SKILLS & EXPERTISE SECTION (INTERACTIVE FILTER TABS)
+         ====================================================================== -->
+    <section id="skills" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-monoHeading uppercase tracking-[0.2em] text-accent font-semibold">Capabilities</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+              Skills &amp; <span class="accent-gradient-text">Expertise</span>
+            </h2>
+          </div>
+
+          <!-- Interactive Filter Tabs -->
+          <div class="flex flex-wrap gap-2" id="skill-filters">
+            <button onclick="filterSkills('all', this)" class="filter-pill active px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/[0.04] text-zinc-300">All</button>
+            <button onclick="filterSkills('coding', this)" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/[0.04] text-zinc-300">Coding &amp; IT</button>
+            <button onclick="filterSkills('office', this)" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/[0.04] text-zinc-300">Office &amp; Data</button>
+            <button onclick="filterSkills('design', this)" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/[0.04] text-zinc-300">Design &amp; Social</button>
+          </div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. FEATURED PROJECTS SECTION
+         ====================================================================== -->
+    <section id="projects" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-monoHeading uppercase tracking-[0.2em] text-accent font-semibold">Portfolio</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+              Featured <span class="accent-gradient-text">Projects</span>
+            </h2>
+          </div>
+
+          <!-- Project Filter Tabs -->
+          <div class="flex flex-wrap gap-2" id="project-filters">
+            <button onclick="filterProjects('all', this)" class="filter-pill active px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/[0.04] text-zinc-300">All Work</button>
+            <button onclick="filterProjects('coding', this)" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/[0.04] text-zinc-300">Development</button>
+            <button onclick="filterProjects('office', this)" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/[0.04] text-zinc-300">Excel &amp; Data</button>
+            <button onclick="filterProjects('design', this)" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm border border-white/10 bg-white/[0.04] text-zinc-300">Design &amp; Social</button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. LOCKED PERSONAL PHOTO GALLERY SECTION (photos/photo1..photo20)
+         ====================================================================== -->
+    <section id="gallery" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-monoHeading uppercase tracking-[0.2em] text-accent font-semibold">Personal Showcase</span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1.5">
+                My Photo <span class="accent-gradient-text">Gallery</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1.5">Curated moments &amp; creative snapshots. Click any photo to view fullscreen.</p>
+            </div>
+            <div id="gallery-count-badge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-white/10 text-xs sm:text-sm font-monoHeading font-semibold text-accent w-fit">
+              <i data-lucide="images" class="w-4 h-4"></i>
+              <span id="gallery-count-text">Loading...</span>
+            </div>
+          </div>
+
+          <!-- Empty State Notice (only shown if 0 local photos are found) -->
+          <div id="gallery-empty-notice" class="hidden rounded-2xl border border-white/10 bg-white/[0.02] p-8 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="folder-open" class="w-6 h-6 text-accent"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Photos Load Automatically</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 max-w-md mx-auto">
+              Place your photos inside the <code class="text-zinc-200 bg-white/10 px-1.5 py-0.5 rounded">photos/</code> folder named <code class="text-zinc-200 bg-white/10 px-1.5 py-0.5 rounded">photo1.jpg</code> through <code class="text-zinc-200 bg-white/10 px-1.5 py-0.5 rounded">photo20.jpg</code> and they will appear here automatically.
+            </p>
+          </div>
+
+          <!-- Locked Read-Only Gallery Grid -->
+          <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CONTACT & SOCIAL CONNECT SECTION (NO PHONE NUMBER)
+         ====================================================================== -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10 sm:mb-14">
+          <span class="text-xs font-monoHeading uppercase tracking-[0.2em] text-accent font-semibold">Get In Touch</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white mt-2">
+            Let's Build Something <span class="accent-gradient-text">Extraordinary</span>.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Column: Direct Connect Cards -->
+          <div class="reveal lg:col-span-5 space-y-4">
+            <!-- Email Card -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+              <a href="mailto:yp2624974@gmail.com" class="flex items-center gap-4 min-w-0 group flex-1">
+                <div class="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5 text-accent"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-zinc-400">Email</p>
+                  <p class="text-sm sm:text-base font-semibold text-white group-hover:text-accent transition truncate">yp2624974@gmail.com</p>
+                </div>
+              </a>
+              <button onclick="copyText('yp2624974@gmail.com', 'Email')" class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-zinc-300 hover:text-white transition shrink-0" title="Copy Email">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Instagram Card -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+              <a href="https://www.instagram.com/mr_patel_899_/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 min-w-0 group flex-1">
+                <div class="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="instagram" class="w-5 h-5 text-accent"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-zinc-400">Instagram</p>
+                  <p class="text-sm sm:text-base font-semibold text-white group-hover:text-accent transition truncate">@mr_patel_899_</p>
+                </div>
+              </a>
+              <button onclick="copyText('@mr_patel_899_', 'Instagram handle')" class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-zinc-300 hover:text-white transition shrink-0" title="Copy Instagram">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Location Card -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5 text-accent"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-zinc-400">Location</p>
+                  <p class="text-sm sm:text-base font-semibold text-white truncate">Junagadh, Gujarat, India</p>
+                </div>
+              </div>
+              <button onclick="copyText('Junagadh, Gujarat, India', 'Location')" class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-zinc-300 hover:text-white transition shrink-0" title="Copy Location">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Direct Collaboration / Availability Card -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="briefcase" class="w-5 h-5 text-accent"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-zinc-400">Direct Collaboration</p>
+                  <p class="text-sm sm:text-base font-semibold text-white">Open for Office, IT &amp; Freelance Projects</p>
+                </div>
+              </div>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" title="Available"></span>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Contact Form -->
+          <div class="reveal lg:col-span-7">
+            <form id="contact-form" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5" novalidate>
+              <div>
+                <h3 class="font-display font-bold text-2xl text-white">Send a Message</h3>
+                <p class="text-sm text-zinc-400 mt-1">Have a project, job role, or freelance idea? Drop a message below.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Your Name</label>
+                  <input type="text" id="contact-name" required placeholder="e.g. Rahul Patel"
+                         class="w-full px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-white/40 transition" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Email Address</label>
+                  <input type="email" id="contact-email" required placeholder="e.g. rahul@company.com"
+                         class="w-full px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-white/40 transition" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Message</label>
+                <textarea id="contact-message" rows="5" required placeholder="Tell me about your project or opportunity..."
+                          class="w-full px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-white/40 transition resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-2xl text-sm sm:text-base">
+                <span>Send Message</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       7. MINIMALIST PREMIUM FOOTER
+       ======================================================================== -->
+  <footer class="relative z-10 border-t border-white/[0.08] py-8 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-zinc-400 text-center sm:text-left">
+        &copy; 2026 <span class="text-white font-semibold">Koradiya Yash</span>. Crafted with precision.
+      </p>
+      <a href="#home" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white hover:border-white/25 transition">
+        <span>Back to Top</span>
+        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PROJECT DETAIL GLASSMORPHISM MODAL
+       ======================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border-white/15">
+      <button onclick="closeProjectModal()" aria-label="Close Modal"
+              class="absolute top-5 right-5 p-2 rounded-xl bg-white/[0.06] hover:bg-white/15 text-zinc-300 hover:text-white transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FULLSCREEN GLASSMORPHISM PHOTO LIGHTBOX MODAL
+       ======================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-4 bg-black/90 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <!-- Top Bar: Counter & Close -->
+    <div class="absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-6 flex items-center justify-between z-10">
+      <div id="lightbox-counter" class="px-4 py-2 rounded-full bg-white/10 border border-white/15 font-monoHeading text-xs sm:text-sm font-bold text-white">
+        1 / 1
+      </div>
+      <button onclick="closeLightbox()" aria-label="Close Lightbox"
+              class="p-2.5 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Prev Button -->
+    <button onclick="prevLightboxPhoto()" aria-label="Previous Photo"
+            class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 transition">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Image Stage -->
+    <div class="max-w-4xl max-h-[80vh] flex items-center justify-center px-10">
+      <img id="lightbox-img" src="" alt="Gallery Photo" draggable="false" oncontextmenu="return false"
+           class="max-w-full max-h-[78vh] rounded-2xl border border-white/15 shadow-2xl object-contain" />
+    </div>
+
+    <!-- Next Button -->
+    <button onclick="nextLightboxPhoto()" aria-label="Next Photo"
+            class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-white/10 border border-white/15 text-white hover:bg-white/20 transition">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT — INTERACTIVITY, DATA, LOCKED PHOTOS & LIGHTBOX
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. DATA: SKILLS & PROJECTS
+       ------------------------------------------------------------------------ */
+    const SKILLS_DATA = [
+      // Coding & IT
+      { name: 'Java & J2EE (Servlet, JSP, JDBC)', category: 'coding', level: 88, icon: 'coffee', desc: 'Dynamic web apps, MVC architecture & database connectivity.' },
+      { name: 'HTML / CSS / JavaScript', category: 'coding', level: 90, icon: 'code-2', desc: 'Responsive UI layouts, modern styling & interactive scripts.' },
+      { name: 'C++ Programming', category: 'coding', level: 82, icon: 'terminal', desc: 'Object-oriented programming, logic building & core algorithms.' },
+      { name: 'Python Fundamentals', category: 'coding', level: 78, icon: 'file-code', desc: 'Scripting, automation basics & clean problem-solving.' },
+      // Office & Data
+      { name: 'Advanced MS Excel', category: 'office', level: 94, icon: 'sheet', desc: 'XLOOKUP, VLOOKUP, Pivot Tables, dashboards & conditional formatting.' },
+      { name: 'MS Office Suite', category: 'office', level: 92, icon: 'file-spreadsheet', desc: 'Professional Word documentation, PowerPoint decks & reporting.' },
+      { name: 'Data Entry & Office Admin', category: 'office', level: 95, icon: 'database', desc: 'High-accuracy records management, billing & daily workflows.' },
+      // Design & Social
+      { name: 'Canva Graphic Design', category: 'design', level: 93, icon: 'pen-tool', desc: 'Modern posters, visiting cards, social posts & brand kits.' },
+      { name: 'Instagram & Social Media Mgmt', category: 'design', level: 89, icon: 'share-2', desc: 'Content calendars, reels strategy & audience engagement.' },
+      { name: 'Promotional Banners & Branding', category: 'design', level: 90, icon: 'layout-template', desc: 'High-converting shop banners, flyers & visual identity.' },
+    ];
+
+    const PROJECTS_DATA = [
+      {
+        id: 'j2ee-system',
+        title: 'J2EE Web Management System',
+        category: 'coding',
+        categoryLabel: 'Development',
+        tags: ['Java', 'JSP', 'Servlet', 'JDBC'],
+        summary: 'A full-featured web portal built with Java Enterprise technologies for managing records, authentication, and real-time CRUD operations.',
+        details: 'Designed using MVC principles with JSP views, Servlet controllers, and JDBC MySQL connectivity. Includes secure session-based login, structured data tables, search filters, and clean responsive forms.',
+        highlights: [
+          'Role-based login & session management',
+          'Full Create, Read, Update, Delete (CRUD) workflows',
+          'Optimized JDBC queries with prepared statements'
+        ],
+        visual: `
+          <svg viewBox="0 0 400 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-1)" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="var(--accent-2)" stop-opacity="0.15"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="180" fill="url(#g1)"/>
+            <rect x="28" y="24" width="344" height="132" rx="14" fill="#0b0b12" fill-opacity="0.82" stroke="rgba(255,255,255,0.14)"/>
+            <circle cx="48" cy="42" r="4.5" fill="#ef4444"/><circle cx="62" cy="42" r="4.5" fill="#f59e0b"/><circle cx="76" cy="42" r="4.5" fill="#10b981"/>
+            <rect x="48" y="64" width="110" height="10" rx="5" fill="var(--accent-3)" fill-opacity="0.8"/>
+            <rect x="48" y="84" width="220" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+            <rect x="48" y="102" width="175" height="8" rx="4" fill="rgba(255,255,255,0.14)"/>
+            <rect x="48" y="124" width="90" height="16" rx="6" fill="var(--accent-2)" fill-opacity="0.75"/>
+          </svg>`
+      },
+      {
+        id: 'excel-tracker',
+        title: 'Dynamic Excel Analytics & Tracker',
+        category: 'office',
+        categoryLabel: 'Excel & Data',
+        tags: ['XLOOKUP', 'Pivot Tables', 'Conditional Formatting'],
+        summary: 'Automated business & expense tracking workbook with instant KPI summaries, dynamic lookups, and error-proof data validation.',
+        details: 'Built for fast office decision-making. Combines XLOOKUP/VLOOKUP cross-sheet linking, interactive Pivot Table slicers, and color-coded conditional formatting to highlight targets and anomalies instantly.',
+        highlights: [
+          'Zero-error automated XLOOKUP & SUMIFS formulas',
+          'Interactive Pivot Table summary dashboard',
+          'Visual KPI alerts with conditional formatting'
+        ],
+        visual: `
+          <svg viewBox="0 0 400 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-2)" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="var(--accent-1)" stop-opacity="0.14"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="180" fill="url(#g2)"/>
+            <rect x="28" y="24" width="344" height="132" rx="14" fill="#0b0b12" fill-opacity="0.82" stroke="rgba(255,255,255,0.14)"/>
+            <rect x="52" y="105" width="34" height="32" rx="6" fill="var(--accent-1)" fill-opacity="0.6"/>
+            <rect x="102" y="82" width="34" height="55" rx="6" fill="var(--accent-1)" fill-opacity="0.85"/>
+            <rect x="152" y="60" width="34" height="77" rx="6" fill="var(--accent-2)" fill-opacity="0.85"/>
+            <rect x="202" y="92" width="34" height="45" rx="6" fill="var(--accent-3)" fill-opacity="0.7"/>
+            <rect x="252" y="46" width="34" height="91" rx="6" fill="var(--accent-2)"/>
+            <rect x="302" y="70" width="34" height="67" rx="6" fill="var(--accent-1)"/>
+          </svg>`
+      },
+      {
+        id: 'brand-suite',
+        title: 'Brand Identity & Banner Suite',
+        category: 'design',
+        categoryLabel: 'Design & Social',
+        tags: ['Canva', 'Visiting Cards', 'Shop Banners'],
+        summary: 'Cohesive visual identity package featuring luxury visiting cards, promotional shop banners, and print-ready marketing assets.',
+        details: 'Crafted clean, high-contrast visual branding tailored for local businesses and startups. Focused on strong typography hierarchy, balanced spacing, and instant brand recall across print and digital.',
+        highlights: [
+          'Print-ready visiting cards & storefront banners',
+          'Consistent typography and modern color palettes',
+          'Fast turnaround with editable Canva templates'
+        ],
+        visual: `
+          <svg viewBox="0 0 400 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-3)" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="var(--accent-1)" stop-opacity="0.15"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="180" fill="url(#g3)"/>
+            <rect x="44" y="34" width="185" height="112" rx="14" fill="#0b0b12" fill-opacity="0.88" stroke="rgba(255,255,255,0.16)"/>
+            <circle cx="80" cy="68" r="16" fill="var(--accent-1)"/>
+            <rect x="108" y="58" width="90" height="10" rx="5" fill="#ffffff" fill-opacity="0.85"/>
+            <rect x="108" y="74" width="60" height="7" rx="3.5" fill="rgba(255,255,255,0.35)"/>
+            <rect x="64" y="106" width="140" height="20" rx="6" fill="var(--accent-2)" fill-opacity="0.25"/>
+            <rect x="246" y="34" width="110" height="112" rx="14" fill="#0b0b12" fill-opacity="0.72" stroke="rgba(255,255,255,0.12)"/>
+            <circle cx="301" cy="76" r="24" fill="var(--accent-2)" fill-opacity="0.75"/>
+            <rect x="266" y="114" width="70" height="8" rx="4" fill="rgba(255,255,255,0.4)"/>
+          </svg>`
+      },
+      {
+        id: 'social-strategy',
+        title: 'Social Media Content & Reels Strategy',
+        category: 'design',
+        categoryLabel: 'Design & Social',
+        tags: ['Instagram Growth', 'Visual Curation', 'Reels'],
+        summary: 'End-to-end Instagram grid curation, carousel templates, and reels planning designed to boost organic reach and brand engagement.',
+        details: 'Developed a structured weekly posting framework combining aesthetic carousels, trending reels hooks, and cohesive highlight covers to turn profile visitors into loyal followers.',
+        highlights: [
+          'Cohesive Instagram grid & story highlight design',
+          'High-retention carousel & reels templates',
+          'Consistent posting workflow & engagement tracking'
+        ],
+        visual: `
+          <svg viewBox="0 0 400 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-1)" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="var(--accent-2)" stop-opacity="0.25"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="180" fill="url(#g4)"/>
+            <rect x="52" y="24" width="88" height="132" rx="14" fill="#0b0b12" fill-opacity="0.85" stroke="rgba(255,255,255,0.15)"/>
+            <rect x="156" y="24" width="88" height="132" rx="14" fill="#0b0b12" fill-opacity="0.85" stroke="var(--accent-2)" stroke-opacity="0.6"/>
+            <rect x="260" y="24" width="88" height="132" rx="14" fill="#0b0b12" fill-opacity="0.85" stroke="rgba(255,255,255,0.15)"/>
+            <polygon points="193,76 193,104 214,90" fill="var(--accent-2)"/>
+            <circle cx="96" cy="82" r="18" fill="var(--accent-1)" fill-opacity="0.65"/>
+            <circle cx="304" cy="82" r="18" fill="var(--accent-3)" fill-opacity="0.65"/>
+          </svg>`
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       2. INITIALIZATION
+       ------------------------------------------------------------------------ */
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      startTypingAnimation();
+      renderSkills('all');
+      renderProjects('all');
+      loadLockedProfilePhoto();
+      loadLockedGallery();
+      initScrollReveal();
+      initMobileMenu();
+      initContactForm();
+    });
+
+    /* ------------------------------------------------------------------------
+       3. THEME SWITCHER
+       ------------------------------------------------------------------------ */
+    function setTheme(theme) {
+      if (theme === 'violet') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+
+      document.querySelectorAll('.theme-dot').forEach(btn => {
+        const isSelected = btn.getAttribute('data-theme-btn') === theme;
+        btn.classList.toggle('ring-2', isSelected);
+        btn.classList.toggle('ring-white/80', isSelected);
+        btn.classList.toggle('opacity-75', !isSelected);
+      });
+
+      const names = { violet: 'Cyber Violet', gold: 'Royal Gold', emerald: 'Neon Emerald' };
+      showToast(`Theme switched to ${names[theme]}`, 'palette');
+    }
+
+    /* ------------------------------------------------------------------------
+       4. TYPING SUBTITLE ANIMATION
+       ------------------------------------------------------------------------ */
+    function startTypingAnimation() {
+      const roles = [
+        'BCA Final Year Student',
+        'Java & Web Developer',
+        'Advanced Excel & Data Specialist',
+        'Creative Designer & Social Media Manager'
+      ];
+      const el = document.getElementById('typing-text');
+      let roleIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+
+      function tick() {
+        const current = roles[roleIdx];
+        if (!isDeleting) {
+          el.textContent = current.substring(0, charIdx + 1);
+          charIdx++;
+          if (charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(tick, 1800);
+            return;
+          }
+          setTimeout(tick, 58);
+        } else {
+          el.textContent = current.substring(0, charIdx - 1);
+          charIdx--;
+          if (charIdx === 0) {
+            isDeleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(tick, 320);
+            return;
+          }
+          setTimeout(tick, 32);
+        }
+      }
+      tick();
+    }
+
+    /* ------------------------------------------------------------------------
+       5. LOCKED PROFILE PHOTO LOADER (photos/myphoto.*)
+       ------------------------------------------------------------------------ */
+    function loadLockedProfilePhoto() {
+      const candidates = [
+        'photos/myphoto.jpg',
+        'photos/myphoto.jpeg',
+        'photos/myphoto.png',
+        'photos/myphoto.webp',
+        'photos/myphoto.JPG',
+        'photos/myphoto.JPEG',
+        'photos/myphoto.jpg.jpg',
+        'photos/myphoto.jpg.jpeg',
+        'myphoto.jpg'
+      ];
+
+      const imgEl = document.getElementById('avatar-image');
+      const fallbackEl = document.getElementById('avatar-fallback');
+      let idx = 0;
+
+      function tryCandidate() {
+        if (idx >= candidates.length) return;
+        const probe = new Image();
+        const src = candidates[idx];
+        probe.onload = () => {
+          imgEl.src = src;
+          imgEl.classList.remove('hidden');
+          fallbackEl.classList.add('hidden');
+          requestAnimationFrame(() => {
+            imgEl.classList.remove('opacity-0');
+          });
+        };
+        probe.onerror = () => {
+          idx++;
+          tryCandidate();
+        };
+        probe.src = src;
+      }
+
+      tryCandidate();
+    }
+
+    /* ------------------------------------------------------------------------
+       6. LOCKED PERSONAL PHOTO GALLERY (photos/photo1..photo20) & LIGHTBOX
+       ------------------------------------------------------------------------ */
+    let loadedGalleryPhotos = [];
+    let currentLightboxIndex = 0;
+
+    function probeGallerySlot(n) {
+      const candidates = [
+        `photos/photo${n}.jpg`,
+        `photos/photo${n}.jpeg`,
+        `photos/photo${n}.png`,
+        `photos/photo${n}.webp`,
+        `photos/photo${n}.JPG`,
+        `photos/photo${n}.JPEG`,
+        `photos/photo${n}.jpg.jpg`,
+        `photos/photo${n}.jpg.jpeg`,
+        `photo${n}.jpg`
+      ];
+
+      return new Promise((resolve) => {
+        let idx = 0;
+        function tryNext() {
+          if (idx >= candidates.length) {
+            resolve(null);
+            return;
+          }
+          const src = candidates[idx];
+          const probe = new Image();
+          probe.onload = () => resolve({ index: n, src });
+          probe.onerror = () => {
+            idx++;
+            tryNext();
+          };
+          probe.src = src;
+        }
+        tryNext();
+      });
+    }
+
+    async function loadLockedGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const countText = document.getElementById('gallery-count-text');
+      const emptyNotice = document.getElementById('gallery-empty-notice');
+
+      const tasks = [];
+      for (let i = 1; i <= 20; i++) {
+        tasks.push(probeGallerySlot(i));
+      }
+
+      const results = await Promise.all(tasks);
+      loadedGalleryPhotos = results.filter(Boolean).sort((a, b) => a.index - b.index);
+
+      if (loadedGalleryPhotos.length === 0) {
+        countText.textContent = '0 Photos';
+        emptyNotice.classList.remove('hidden');
+        grid.innerHTML = '';
+        lucide.createIcons();
+        return;
+      }
+
+      emptyNotice.classList.add('hidden');
+      countText.textContent = `${loadedGalleryPhotos.length} ${loadedGalleryPhotos.length === 1 ? 'Photo' : 'Photos'}`;
+
+      grid.innerHTML = loadedGalleryPhotos.map((item, idx) => `
+        <div onclick="openLightbox(${idx})" role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${idx});}"
+             class="relative group aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-black/40 cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:border-white/30">
+          <img src="${item.src}" alt="Koradiya Yash Photo ${idx + 1}" loading="lazy" draggable="false" oncontextmenu="return false"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+            <span class="font-monoHeading text-xs font-semibold text-white">${String(idx + 1).padStart(2, '0')}</span>
+            <i data-lucide="maximize-2" class="w-4 h-4 text-white"></i>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function openLightbox(index) {
+      if (!loadedGalleryPhotos.length) return;
+      currentLightboxIndex = index;
+      updateLightboxDisplay();
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function updateLightboxDisplay() {
+      const item = loadedGalleryPhotos[currentLightboxIndex];
+      if (!item) return;
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${loadedGalleryPhotos.length}`;
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function prevLightboxPhoto() {
+      if (!loadedGalleryPhotos.length) return;
+      currentLightboxIndex = (currentLightboxIndex - 1 + loadedGalleryPhotos.length) % loadedGalleryPhotos.length;
+      updateLightboxDisplay();
+    }
+
+    function nextLightboxPhoto() {
+      if (!loadedGalleryPhotos.length) return;
+      currentLightboxIndex = (currentLightboxIndex + 1) % loadedGalleryPhotos.length;
+      updateLightboxDisplay();
+    }
+
+    // Lightbox backdrop click & swipe
+    const lightboxModal = document.getElementById('lightbox-modal');
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox-modal') closeLightbox();
+    });
+
+    let lbTouchStartX = 0;
+    lightboxModal.addEventListener('touchstart', (e) => {
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightboxModal.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - lbTouchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff > 0) prevLightboxPhoto();
+        else nextLightboxPhoto();
+      }
+    }, { passive: true });
+
+    /* ------------------------------------------------------------------------
+       7. RENDER & FILTER SKILLS
+       ------------------------------------------------------------------------ */
+    function renderSkills(filter) {
+      const container = document.getElementById('skills-grid');
+      const items = filter === 'all' ? SKILLS_DATA : SKILLS_DATA.filter(s => s.category === filter);
+
+      container.innerHTML = items.map(skill => `
+        <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+                <i data-lucide="${skill.icon}" class="w-5 h-5 text-accent"></i>
+              </div>
+              <span class="font-monoHeading text-xs font-bold text-accent">${skill.level}%</span>
+            </div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-white">${skill.name}</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1.5 leading-relaxed">${skill.desc}</p>
+          </div>
+          <div class="mt-5">
+            <div class="w-full h-2 rounded-full bg-white/[0.07] overflow-hidden">
+              <div class="skill-bar-fill h-full rounded-full" data-level="${skill.level}"></div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        container.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.getAttribute('data-level') + '%';
+        });
+      });
+    }
+
+    function filterSkills(category, btn) {
+      document.querySelectorAll('#skill-filters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSkills(category);
+    }
+
+    /* ------------------------------------------------------------------------
+       8. RENDER & FILTER PROJECTS + MODAL
+       ------------------------------------------------------------------------ */
+    function renderProjects(filter) {
+      const container = document.getElementById('projects-grid');
+      const items = filter === 'all' ? PROJECTS_DATA : PROJECTS_DATA.filter(p => p.category === filter);
+
+      container.innerHTML = items.map(project => `
+        <article onclick="openProjectModal('${project.id}')"
+                 class="glass-card rounded-3xl overflow-hidden cursor-pointer group flex flex-col">
+          <div class="h-44 sm:h-48 w-full overflow-hidden border-b border-white/[0.07] relative">
+            <div class="w-full h-full transition-transform duration-500 group-hover:scale-105">
+              ${project.visual}
+            </div>
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-black/60 backdrop-blur-md border border-white/15 text-zinc-200">
+              ${project.categoryLabel}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-display font-bold text-xl text-white group-hover:text-accent transition">${project.title}</h3>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-zinc-400 group-hover:text-white transition shrink-0 mt-0.5"></i>
+              </div>
+              <p class="text-sm text-zinc-400 mt-2 leading-relaxed">${project.summary}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/[0.06]">
+              ${project.tags.map(t => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/[0.05] text-zinc-300 border border-white/10">${t}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function filterProjects(category, btn) {
+      document.querySelectorAll('#project-filters .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects(category);
+    }
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS_DATA.find(p => p.id === projectId);
+      if (!project) return;
+
+      const modal = document.getElementById('project-modal');
+      const body = document.getElementById('modal-body');
+
+      body.innerHTML = `
+        <div class="rounded-2xl overflow-hidden border border-white/10 h-44 sm:h-52 mb-6">
+          ${project.visual}
+        </div>
+        <span class="text-xs font-monoHeading uppercase tracking-widest text-accent font-semibold">${project.categoryLabel}</span>
+        <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">${project.title}</h3>
+        <p class="text-sm sm:text-base text-zinc-300 mt-3 leading-relaxed">${project.details}</p>
+
+        <div class="mt-6">
+          <h4 class="text-xs font-monoHeading uppercase tracking-wider text-zinc-400 mb-3">Key Highlights</h4>
+          <ul class="space-y-2">
+            ${project.highlights.map(h => `
+              <li class="flex items-start gap-2.5 text-sm text-zinc-200">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
+                <span>${h}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2">
+          ${project.tags.map(t => `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/[0.06] text-white border border-white/10">${t}</span>`).join('')}
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+
+    // Global Keyboard Controls for Modals & Lightbox
+    document.addEventListener('keydown', (e) => {
+      const lbOpen = !lightboxModal.classList.contains('hidden');
+      if (lbOpen) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') prevLightboxPhoto();
+        if (e.key === 'ArrowRight') nextLightboxPhoto();
+        return;
+      }
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    /* ------------------------------------------------------------------------
+       9. COPY TO CLIPBOARD & CONTACT FORM
+       ------------------------------------------------------------------------ */
+    function copyText(text, label) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${label} copied to clipboard!`, 'check');
+      } catch (err) {
+        showToast('Could not copy automatically.', 'alert-circle');
+      }
+    }
+
+    function initContactForm() {
+      const form = document.getElementById('contact-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+
+        if (!name || !email || !message) {
+          showToast('Please fill in all fields before sending.', 'alert-circle');
+          return;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showToast('Please enter a valid email address.', 'alert-circle');
+          return;
+        }
+
+        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+        window.location.href = `mailto:yp2624974@gmail.com?subject=${subject}&body=${body}`;
+
+        form.reset();
+        showToast(`Thanks ${name}! Opening your email app to send.`, 'check-circle-2');
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       10. MOBILE MENU, SCROLL REVEAL & TOAST NOTIFICATIONS
+       ------------------------------------------------------------------------ */
+    function initMobileMenu() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => menu.classList.add('hidden'));
+      });
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    function showToast(message, iconName = 'check') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast-item px-4 py-3 rounded-2xl flex items-center gap-3 text-sm text-white';
+      toast.innerHTML = `
+        <i data-lucide="${iconName}" class="w-4 h-4 text-accent shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
